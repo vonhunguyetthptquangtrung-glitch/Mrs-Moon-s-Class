@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Global English Hub: luyện nghe, nói, đọc, viết và ngữ pháp tiếng Anh lớp 10.">
+<title>Global English Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) tailwind.config = { theme: { extend: {
+    colors: { brand: { 50:'#eef5ff', 100:'#dbe9ff', 200:'#c9dcfb', 400:'#4f8ef0', 600:'#1f5fd1', 700:'#123f96' } },
+    fontFamily: { display: ['Nunito','sans-serif'], body: ['Inter','sans-serif'] }
+  } } };
+</script>
+<style>
+:root{--blue:#1f5fd1;--blue-d:#123f96;--blue-l:#eef5ff;--blue-m:#c9dcfb;--ink:#0b1d3f;--mute:#5a6b8c;--line:#dce7f8;--ok:#137a3b;--ok-bg:#e8f8ee;--bad:#b42318;--bad-bg:#fdeceb;--white:#ffffff;color-scheme:light}
+html,body{background:var(--white)}
+body{margin:0;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.6}
+h1,h2,h3{font-family:Nunito,Inter,system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance;margin:0;color:var(--ink)}
+p{margin:0}
+#app{max-width:1080px;margin:0 auto;padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:12px 16px;background:var(--white);border:1px solid var(--line);border-radius:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Nunito,sans-serif;font-weight:900;color:var(--blue-d);font-size:17px;text-decoration:none;letter-spacing:.02em}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{padding:8px 14px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:600}
+.nav a[aria-current=page],.nav a:hover{background:var(--blue-l);color:var(--blue-d)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(31,95,209,.07);padding:20px;min-width:0}
+.card-soft{background:var(--blue-l);border:1px solid var(--blue-m);border-radius:22px;padding:20px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;background:var(--blue);color:#fff;font:700 15px/1 Inter,sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s}
+.btn:hover{background:var(--blue-d)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:#b8c9e6;cursor:not-allowed}
+.btn-ghost{background:var(--white);color:var(--blue-d);border:1.5px solid var(--blue-m)}
+.btn-ghost:hover{background:var(--blue-l)}
+.btn-sm{padding:8px 14px;font-size:14px}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.nav a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue-m);outline-offset:2px}
+.chip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:11px 14px;background:var(--white);color:var(--ink);font:500 15px/1.4 Inter,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--blue-m);background:var(--blue-l)}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue-l);font-weight:600}
+.chip.ok{border-color:var(--ok);background:var(--ok-bg)}
+.chip.bad{border-color:var(--bad);background:var(--bad-bg)}
+.chip:disabled{cursor:default}
+.field{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font:500 15px Inter,sans-serif;color:var(--ink);background:var(--white)}
+.field:focus{border-color:var(--blue)}
+.field.ok{border-color:var(--ok);background:var(--ok-bg)}
+.field.bad{border-color:var(--bad);background:var(--bad-bg)}
+.bar{height:10px;border-radius:999px;background:var(--blue-l);overflow:hidden}
+.bar>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4f8ef0,var(--blue));transition:width .5s ease}
+.tag{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--blue-l);color:var(--blue-d);font-size:12px;font-weight:700;letter-spacing:.02em}
+.tag-ok{background:var(--ok-bg);color:var(--ok)}
+.tag-lock{background:#f1f4fa;color:var(--mute)}
+.fb{border-radius:16px;padding:12px 14px;margin-top:10px;font-size:14px}
+.fb.ok{background:var(--ok-bg);color:#0e5a2b;border:1px solid #bfe8cc}
+.fb.bad{background:var(--bad-bg);color:#8a1c14;border:1px solid #f5c4bf}
+.fb p+p{margin-top:6px}
+.vi{color:var(--mute);font-style:italic}
+.muted{color:var(--mute)}
+.grid-2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.grid-3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.stack{display:grid;gap:14px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;padding:28px;border-radius:28px;background:linear-gradient(160deg,#ffffff 0%,#eef5ff 100%);border:1px solid var(--line)}
+.fade{animation:fi .4s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pulse{animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(31,95,209,.35)}50%{box-shadow:0 0 0 10px rgba(31,95,209,0)}}
+.num{font-variant-numeric:tabular-nums}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--mute);font:700 14px Inter,sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.tab[aria-current=page],.tab[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.badge{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--blue-l);color:var(--blue);flex:none}
+.badge.on{background:var(--blue);color:#fff}
+.toast{padding:12px 16px;border-radius:16px;background:var(--blue-d);color:#fff;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:Inter,sans-serif">Global English Hub cần bật JavaScript để chạy. (Please enable JavaScript.)</p></noscript>
+<div id="root" data-ok="0" aria-live="polite"><div style="padding:48px 16px;text-align:center;color:#5a6b8c;font-family:Inter,sans-serif">Loading Global English Hub… · Đang tải…</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+<script>
+  (function () {
+    function show(msg) {
+      var r = document.getElementById("root");
+      if (!r || r.getAttribute("data-ok") === "1") return;
+      r.textContent = "";
+      var d = document.createElement("div");
+      d.style.cssText = "padding:24px;max-width:640px;margin:24px auto;border:1px solid #f5c4bf;background:#fdeceb;color:#8a1c14;border-radius:16px;font-family:Inter,system-ui,sans-serif;line-height:1.6";
+      d.textContent = msg;
+      r.appendChild(d);
+    }
+    window.addEventListener("error", function (e) {
+      if (e && e.message) show("Lỗi khi chạy trang / Page error: " + e.message);
+    });
+    setTimeout(function () {
+      var r = document.getElementById("root");
+      if (!r || r.getAttribute("data-ok") === "1") return;
+      if (!window.React || !window.ReactDOM || !window.Babel) {
+        show("Không tải được thư viện React hoặc Babel. Hãy kiểm tra kết nối mạng rồi tải lại trang. (Could not load React or Babel. Check your connection and reload.)");
+      } else {
+        show("Trang chưa khởi động được. Hãy mở Console (F12) để xem chi tiết. (The page did not start. Open the Console with F12 for details.)");
+      }
+    }, 12000);
+  })();
+</script>
+<script type="text/babel" data-presets="react">
+/* GLOBAL ENGLISH HUB, lesson content.
+   Unit 1 "Family Life" is original material for Grade 10 students (A2+ to B1).
+   Check vocabulary and grammar against your Global Success Grade 10 edition. */
+window.HUB_UNITS = [
+  {
+    id: 1,
+    available: true,
+    title: "Family Life",
+    vi: "Cuộc sống gia đình",
+    blurb: {
+      en: "Talk about your family, daily routines and housework with confidence.",
+      vi: "Tự tin nói về gia đình, sinh hoạt hằng ngày và việc nhà."
+    },
+    skills: {
+      listening: {
+        title: "Listening: Tell me about your family",
+        goal: {
+          en: "Listen to a short conversation between two students, then answer the questions.",
+          vi: "Nghe đoạn hội thoại ngắn giữa hai học sinh, sau đó trả lời câu hỏi."
+        },
+        lines: [
+          ["Linh", "Hi Nam. Can you tell me about your family?"],
+          ["Nam", "Sure. I live with my parents, my younger sister and my grandmother. We have a small house in Hanoi."],
+          ["Linh", "That sounds lovely. Who does most of the housework?"],
+          ["Nam", "My mom usually cooks dinner, but everyone helps. My dad is washing the car right now. My sister and I do the dishes after dinner, and on weekends I take out the rubbish."],
+          ["Linh", "Do you have big family meals?"],
+          ["Nam", "Yes! Every Sunday we have lunch together. My grandmother tells us funny stories about her childhood. We really enjoy it."]
+        ],
+        items: [
+          { id: "l1", type: "mcq", prompt: "Who does Nam live with?",
+            options: ["his parents, his younger sister and his grandmother", "his parents and his cousins", "his grandparents only", "his brother and his uncle"],
+            answer: "his parents, his younger sister and his grandmother",
+            exp: { en: "Nam says he lives with his parents, his younger sister and his grandmother.", vi: "Nam nói cậu ấy sống cùng bố mẹ, em gái và bà." } },
+          { id: "l2", type: "mcq", prompt: "Who usually cooks dinner in Nam's family?",
+            options: ["his dad", "his mom", "his grandmother", "Nam"],
+            answer: "his mom",
+            exp: { en: "\"My mom usually cooks dinner.\" The word \"usually\" shows a habit.", vi: "\"My mom usually cooks dinner.\" Từ \"usually\" cho thấy đây là thói quen." } },
+          { id: "l3", type: "mcq", prompt: "When does the family have lunch together?",
+            options: ["every day", "every Sunday", "on Saturdays", "on holidays"],
+            answer: "every Sunday",
+            exp: { en: "Nam says: \"Every Sunday we have lunch together.\"", vi: "Nam nói: \"Every Sunday we have lunch together.\" (Mỗi Chủ nhật cả nhà ăn trưa cùng nhau.)" } },
+          { id: "l4", type: "tf", prompt: "Nam's dad is washing the car right now.",
+            options: ["True", "False"], answer: "True",
+            exp: { en: "\"My dad is washing the car right now.\" Right now means the action is happening at this moment.", vi: "\"Right now\" nghĩa là hành động đang diễn ra ngay lúc này." } },
+          { id: "l5", type: "tf", prompt: "Nam's grandmother lives in another city.",
+            options: ["True", "False"], answer: "False",
+            exp: { en: "Nam says he lives with his grandmother, so she lives in the same house.", vi: "Nam nói cậu ấy sống cùng bà, nên bà sống chung nhà." } },
+          { id: "l6", type: "tf", prompt: "Nam takes out the rubbish every weekday.",
+            options: ["True", "False"], answer: "False",
+            exp: { en: "He says \"on weekends\", not every weekday.", vi: "Cậu ấy nói \"on weekends\" (vào cuối tuần), không phải mỗi ngày trong tuần." } },
+          { id: "l7", type: "gap", prompt: "Type the missing word: \"My mom usually ______ dinner, but everyone helps.\"",
+            answer: ["cooks"],
+            exp: { en: "Habits use the present simple. With he/she/it, add -s: she cooks, he cooks.", vi: "Thói quen dùng hiện tại đơn. Với he/she/it, thêm -s: she cooks." } },
+          { id: "l8", type: "gap", prompt: "Type the missing word: \"My grandmother tells us funny ______ about her childhood.\"",
+            answer: ["stories"],
+            exp: { en: "\"Stories\" is the plural of \"story\".", vi: "\"Stories\" là số nhiều của \"story\" (câu chuyện)." } },
+          { id: "l9", type: "gap", prompt: "Type the missing verb: \"We really ______ it.\" (enjoy)",
+            answer: ["enjoy"],
+            exp: { en: "After \"we\" (a plural subject), the verb stays in its base form: we enjoy.", vi: "Sau \"we\" (chủ ngữ số nhiều), động từ giữ dạng nguyên mẫu: we enjoy." } }
+        ]
+      },
+
+      speaking: {
+        title: "Speaking: Share about your family",
+        goal: {
+          en: "Practise three short talks, then work on your pronunciation of key sentences.",
+          vi: "Luyện ba bài nói ngắn, sau đó luyện phát âm các câu quan trọng."
+        },
+        prompts: [
+          { id: "s1", q: "Tell us about your family. Who lives with you?",
+            must: ["how many people live with you", "who they are", "one thing you do together"],
+            model: "I live with my parents and my younger brother in a small apartment in Hanoi. We are a close family. My mom is a teacher, and my dad is an engineer. On Sundays, we usually go to the market together." },
+          { id: "s2", q: "Who does the housework in your family? Talk about two chores.",
+            must: ["two chores", "who does each chore", "how often you do them"],
+            model: "In my family, we all share the housework. My dad always cooks breakfast because he gets up early. I usually do the dishes after dinner, and on weekends I sweep the floor. My little brother waters the plants every morning." },
+          { id: "s3", q: "Describe a family member you admire.",
+            must: ["who the person is", "one personal quality", "a reason with \"because\""],
+            model: "I admire my grandfather the most. He is very patient and generous, and he always listens to my problems. I admire him because he never gives up, even when life is difficult. He taught me to be kind to everyone." }
+        ],
+        pron: [
+          { id: "p1", text: "My grandmother lives with us.",
+            tip: { en: "Stress the first part of GRAND-mo-ther. End \"lives\" with a /z/ sound.", vi: "Nhấn âm đầu của GRAND-mo-ther. Kết thúc \"lives\" bằng âm /z/." } },
+          { id: "p2", text: "We usually have dinner together.",
+            tip: { en: "Stress the first part of USU-ally (/ˈjuː.ʒu.ə.li/). Link \"have\" and \"dinner\" smoothly.", vi: "Nhấn âm đầu của USU-ally (/ˈjuː.ʒu.ə.li/). Nối \"have\" và \"dinner\" thật mượt." } },
+          { id: "p3", text: "I take out the rubbish on Sundays.",
+            tip: { en: "\"Rubbish\" is /ˈrʌb.ɪʃ/, with a short middle sound. \"Sundays\" ends with /z/.", vi: "\"Rubbish\" đọc là /ˈrʌb.ɪʃ/ với âm giữa ngắn. \"Sundays\" kết thúc bằng /z/." } }
+        ]
+      },
+
+      reading: {
+        title: "Reading: A busy weekday for the Phams",
+        goal: {
+          en: "Read the text, then check your understanding and learn the key words.",
+          vi: "Đọc bài, kiểm tra mức độ hiểu và học các từ quan trọng."
+        },
+        passage: [
+          "The Pham family wakes up early every weekday. Mrs. Pham gets up at 5:30 to prepare breakfast, while Mr. Pham is usually the first to leave the house because he works in an office across town.",
+          "Their son, Quan, is a Grade 10 student. He helps his little sister, Mai, get ready for school. In the evening, the whole family sits down for dinner together. They talk about their day, and Grandma often tells funny stories about the old days.",
+          "On Saturdays, everyone does chores. Quan sweeps the floor, Mai waters the plants, and Mr. Pham cooks lunch. Everyone agrees that teamwork makes home a happy place."
+        ],
+        items: [
+          { id: "r1", type: "tf", prompt: "Mr. Pham usually leaves the house before the others.", options: ["True", "False"], answer: "True",
+            exp: { en: "The text says Mr. Pham is usually the first to leave the house.", vi: "Bài đọc nói ông Pham thường là người đầu tiên rời nhà." } },
+          { id: "r2", type: "tf", prompt: "Quan helps his grandmother get ready for school.", options: ["True", "False"], answer: "False",
+            exp: { en: "Quan helps his little sister, Mai, get ready for school.", vi: "Quan giúp em gái Mai chuẩn bị đi học, không phải bà." } },
+          { id: "r3", type: "tf", prompt: "The family eats dinner together every evening.", options: ["True", "False"], answer: "True",
+            exp: { en: "\"In the evening, the whole family sits down for dinner together.\"", vi: "Cả nhà cùng ngồi ăn tối vào buổi tối." } },
+          { id: "r4", type: "tf", prompt: "Mrs. Pham goes to work at 5:30 in the morning.", options: ["True", "False"], answer: "False",
+            exp: { en: "She gets up at 5:30 to prepare breakfast. The text does not say she goes to work.", vi: "Bà dậy lúc 5:30 để chuẩn bị bữa sáng. Bài không nói bà đi làm lúc đó." } },
+          { id: "r5", type: "mcq", prompt: "What does Grandma often do at dinner?",
+            options: ["helps with the chores", "tells funny stories about the old days", "waters the plants", "leaves for work"],
+            answer: "tells funny stories about the old days",
+            exp: { en: "The text says: \"Grandma often tells funny stories about the old days.\"", vi: "Bài đọc nói bà thường kể những câu chuyện vui về ngày xưa." } },
+          { id: "r6", type: "mcq", prompt: "What does Mr. Pham do on Saturdays?",
+            options: ["sweeps the floor", "waters the plants", "cooks lunch", "helps Mai get ready"],
+            answer: "cooks lunch",
+            exp: { en: "On Saturdays, \"Mr. Pham cooks lunch.\"", vi: "Vào thứ Bảy, ông Pham nấu bữa trưa." } },
+          { id: "r7", type: "gap", prompt: "Type the missing word: \"Mr. Pham works in an ______ across town.\"",
+            answer: ["office"],
+            exp: { en: "An office is a place where people work at desks.", vi: "Office (văn phòng) là nơi mọi người làm việc tại bàn." } },
+          { id: "r8", type: "gap", prompt: "Type the missing verb: \"Quan ______ the floor on Saturdays.\"",
+            answer: ["sweeps"],
+            exp: { en: "Quan is one person (he), so add -s: sweeps.", vi: "Quan là một người (he), nên thêm -s: sweeps." } },
+          { id: "r9", type: "gap", prompt: "Type the missing noun: \"Everyone agrees that ______ makes home a happy place.\"",
+            answer: ["teamwork"],
+            exp: { en: "Teamwork means people working together. It is one word.", vi: "Teamwork (làm việc nhóm) là một từ." } }
+        ]
+      },
+
+      writing: {
+        title: "Writing: My family paragraph",
+        task: {
+          en: "Write a paragraph of 70 to 130 words about your family. Use the frame below, then check your draft.",
+          vi: "Viết một đoạn văn 70 đến 130 từ về gia đình của bạn. Dùng khung gợi ý bên dưới rồi kiểm tra bài viết."
+        },
+        frame: [
+          { en: "Topic sentence: I live with ... (who lives with you)", vi: "Câu chủ đề: I live with ... (ai sống cùng bạn)" },
+          { en: "Describe one family member: My ... is ... because ...", vi: "Mô tả một người thân: My ... is ... because ..." },
+          { en: "A routine or chore: Every ..., we usually ... / On weekends, I ...", vi: "Thói quen hoặc việc nhà: Every ..., we usually ... / On weekends, I ..." },
+          { en: "A family value: I think it is important to ...", vi: "Giá trị gia đình: I think it is important to ..." },
+          { en: "Conclusion: I love my family because ...", vi: "Kết luận: I love my family because ..." }
+        ],
+        model: "I live with my parents and my younger sister in a small house in Hanoi. My mom is a nurse, and she is very caring and patient. My dad is a driver, and he is funny and generous. Every evening, we usually have dinner together and talk about our day. On weekends, my sister and I help with the housework, because we want to support our parents. I think a close family is the most important thing in life. I love my family very much."
+      },
+
+      grammar: {
+        title: "Grammar: Present simple or present continuous?",
+        notes: [
+          { en: "Present simple: habits, routines and facts. My mom cooks dinner every evening. Add -s or -es after he, she or it. Negative: do not or does not (don't, doesn't). Signal words: always, usually, every, on weekends.",
+            vi: "Hiện tại đơn: thói quen, lịch sinh hoạt và sự thật. Thêm -s hoặc -es sau he, she hoặc it. Phủ định: do not hoặc does not. Từ tín hiệu: always, usually, every, on weekends." },
+          { en: "Present continuous: actions happening now or around now. Dad is washing the car. Form: am, is or are + verb-ing. Signal words: now, right now, at the moment, look, listen.",
+            vi: "Hiện tại tiếp diễn: hành động đang diễn ra ngay lúc nói. Cấu trúc: am, is hoặc are + động từ thêm -ing. Từ tín hiệu: now, right now, at the moment, look, listen." }
+        ],
+        items: [
+          { id: "g1", type: "mcq", prompt: "My mother ______ dinner every evening.", options: ["cooks", "is cooking", "cook", "is cook"], answer: "cooks",
+            exp: { en: "\"Every evening\" is a routine, so use the present simple. With she, add -s: cooks.", vi: "\"Every evening\" là thói quen, nên dùng hiện tại đơn. Với she, thêm -s: cooks." } },
+          { id: "g2", type: "mcq", prompt: "Look! Dad ______ the car in the yard.", options: ["washes", "is washing", "washing", "wash"], answer: "is washing",
+            exp: { en: "\"Look!\" shows the action is happening now, so use the present continuous: is washing.", vi: "\"Look!\" cho thấy hành động đang xảy ra, nên dùng hiện tại tiếp diễn: is washing." } },
+          { id: "g3", type: "mcq", prompt: "We usually ______ lunch together on Sundays.", options: ["have", "are having", "has", "having"], answer: "have",
+            exp: { en: "\"Usually\" and \"on Sundays\" show a habit. With \"we\", use the base form: have.", vi: "\"Usually\" và \"on Sundays\" chỉ thói quen. Với \"we\", dùng dạng nguyên mẫu: have." } },
+          { id: "g4", type: "mcq", prompt: "Listen! Someone ______ the piano upstairs.", options: ["plays", "is playing", "play", "are playing"], answer: "is playing",
+            exp: { en: "\"Listen!\" tells us the action is happening now: is playing.", vi: "\"Listen!\" cho biết hành động đang diễn ra: is playing." } },
+          { id: "g5", type: "gap", prompt: "Type the negative form of \"go\": My sister ______ to the market on Sundays.", answer: ["doesn't go", "does not go"], rule: "norm",
+            exp: { en: "After \"my sister\" (she), use does not + the base verb: does not go, or doesn't go.", vi: "Với \"my sister\" (she), dùng does not + động từ nguyên mẫu: does not go hoặc doesn't go." } },
+          { id: "g6", type: "gap", prompt: "Type the present continuous of \"read\": Grandpa ______ the newspaper right now.", answer: ["is reading"],
+            exp: { en: "\"Right now\" means the present continuous: is + reading.", vi: "\"Right now\" dùng hiện tại tiếp diễn: is + reading." } },
+          { id: "g7", type: "transform", prompt: "Make the sentence negative: \"My brother does the dishes every night.\"",
+            answer: ["My brother doesn't do the dishes every night.", "My brother does not do the dishes every night."],
+            exp: { en: "For he/she/it in the present simple: does not (doesn't) + base verb. Do not use -s after doesn't.", vi: "Với he/she/it ở hiện tại đơn: does not (doesn't) + động từ nguyên mẫu. Không thêm -s sau doesn't." } },
+          { id: "g8", type: "transform", prompt: "Rewrite to show the action is happening now: \"Mai cooks lunch.\"",
+            answer: ["Mai is cooking lunch.", "Mai is cooking lunch now.", "Mai is cooking lunch right now."],
+            exp: { en: "For an action happening now, use is + verb-ing: is cooking.", vi: "Hành động đang xảy ra dùng is + động từ -ing: is cooking." } }
+        ]
+      }
+    }
+  },
+  { id: 2, available: false, title: "Unit 2", vi: "Bài 2" },
+  { id: 3, available: false, title: "Unit 3", vi: "Bài 3" },
+  { id: 4, available: false, title: "Unit 4", vi: "Bài 4" },
+  { id: 5, available: false, title: "Unit 5", vi: "Bài 5" },
+  { id: 6, available: false, title: "Unit 6", vi: "Bài 6" },
+  { id: 7, available: false, title: "Unit 7", vi: "Bài 7" },
+  { id: 8, available: false, title: "Unit 8", vi: "Bài 8" },
+  { id: 9, available: false, title: "Unit 9", vi: "Bài 9" },
+  { id: 10, available: false, title: "Unit 10", vi: "Bài 10" }
+];
+/* Shared core: progress store, events, microphone, speech, and the exercise engine. */
+(function () {
+  var h = React.createElement;
+  var useState = React.useState, useEffect = React.useEffect;
+  var KEY = "global-english-hub-v1";
+  var Hub = window.Hub = {};
+
+  Hub.ACH = [
+    { id: "first", en: "First Step", vi: "Bước đầu tiên", desc: { en: "Finish your first practice set.", vi: "Hoàn thành bài luyện tập đầu tiên." } },
+    { id: "listener", en: "Good Listener", vi: "Người nghe giỏi", desc: { en: "Score 80% or more in Listening.", vi: "Đạt từ 80% trở lên ở phần Nghe." } },
+    { id: "chatterbox", en: "Chatterbox", vi: "Người hay nói", desc: { en: "Finish all three speaking tasks.", vi: "Hoàn thành cả ba bài nói." } },
+    { id: "bookworm", en: "Bookworm", vi: "Mọt sách", desc: { en: "Score 80% or more in Reading.", vi: "Đạt từ 80% trở lên ở phần Đọc." } },
+    { id: "writer", en: "Writer", vi: "Cây bút", desc: { en: "Pass at least 4 of 5 writing checks.", vi: "Đạt ít nhất 4/5 tiêu chí viết." } },
+    { id: "grammar", en: "Grammar Guru", vi: "Bậc thầy ngữ pháp", desc: { en: "Score 80% or more in Grammar.", vi: "Đạt từ 80% trở lên ở phần Ngữ pháp." } },
+    { id: "champion", en: "Unit Champion", vi: "Quán quân bài học", desc: { en: "Complete all five skills in one unit.", vi: "Hoàn thành cả năm kỹ năng trong một bài." } }
+  ];
+  Hub.SKILLS = ["listening", "speaking", "reading", "writing", "grammar"];
+
+  /* ---------- progress (per viewer, browser storage) ---------- */
+  Hub.load = function () {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var p = raw ? JSON.parse(raw) : null;
+      return p && p.skills ? p : { skills: {}, ach: {} };
+    } catch (e) { return { skills: {}, ach: {} }; }
+  };
+  Hub.save = function (p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} };
+  Hub.reset = function () { Hub.save({ skills: {}, ach: {} }); Hub.emit("progress"); };
+
+  // key looks like "u1-listening". extra = achievement ids to grant too.
+  Hub.record = function (key, pct, extra) {
+    var p = Hub.load();
+    var s = p.skills[key] || { best: 0, attempts: 0, done: false };
+    s.best = Math.max(s.best || 0, pct);
+    s.last = pct;
+    s.attempts = (s.attempts || 0) + 1;
+    s.done = true;
+    p.skills[key] = s;
+    var earned = [];
+    function grant(id) { if (!p.ach[id]) { p.ach[id] = true; earned.push(id); } }
+    grant("first");
+    if (key.indexOf("listening") > -1 && pct >= 80) grant("listener");
+    if (key.indexOf("reading") > -1 && pct >= 80) grant("bookworm");
+    if (key.indexOf("grammar") > -1 && pct >= 80) grant("grammar");
+    if (key.indexOf("writing") > -1 && pct >= 80) grant("writer");
+    (extra || []).forEach(grant);
+    var unit = key.split("-")[0];
+    var all = Hub.SKILLS.every(function (sk) { return p.skills[unit + "-" + sk] && p.skills[unit + "-" + sk].done; });
+    if (all) grant("champion");
+    Hub.save(p);
+    Hub.emit("progress");
+    return earned;
+  };
+
+  Hub.unitPct = function (unitId) {
+    var p = Hub.load();
+    var sum = Hub.SKILLS.reduce(function (a, sk) {
+      var s = p.skills["u" + unitId + "-" + sk];
+      return a + (s ? s.best : 0);
+    }, 0);
+    return Math.round(sum / Hub.SKILLS.length);
+  };
+
+  /* ---------- tiny event bus ---------- */
+  var ls = {};
+  Hub.on = function (n, f) {
+    (ls[n] = ls[n] || []).push(f);
+    return function () { ls[n] = (ls[n] || []).filter(function (x) { return x !== f; }); };
+  };
+  Hub.emit = function (n, d) { (ls[n] || []).slice().forEach(function (f) { f(d); }); };
+
+  /* ---------- text helpers ---------- */
+  Hub.norm = function (s) {
+    return String(s || "").toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
+  };
+  Hub.words = function (s) {
+    return String(s || "").toLowerCase().replace(/[’]/g, "'").match(/[a-z']+/g) || [];
+  };
+  // Word-by-word comparison, in order. Returns which target words were heard.
+  Hub.compare = function (target, said) {
+    var t = Hub.words(target), s = Hub.words(said), j = 0;
+    var hit = t.map(function (w) {
+      var k = s.indexOf(w, j);
+      if (k >= 0) { j = k + 1; return true; }
+      return false;
+    });
+    var n = hit.filter(Boolean).length;
+    return { hit: hit, pct: t.length ? Math.round(n / t.length * 100) : 0, said: said };
+  };
+
+  Hub.errText = function (code) {
+    var map = {
+      not_granted: { en: "Microphone access was not allowed. You can type or self-check instead.", vi: "Chưa được cấp quyền micro. Bạn có thể tự đánh giá." },
+      dismissed: { en: "The permission question was closed. Press the mic button to try again.", vi: "Hãy nhấn nút micro để thử lại." },
+      unavailable: { en: "Voice input is not available in this browser or view.", vi: "Trình duyệt hoặc khung xem này không hỗ trợ nhập bằng giọng nói." },
+      rate_limited: { en: "Too many requests right now. Please wait a moment and try again.", vi: "Đang có quá nhiều yêu cầu. Hãy đợi một chút rồi thử lại." },
+      upstream_error: { en: "The microphone or speech service failed. Please try again.", vi: "Micro hoặc dịch vụ nhận giọng nói gặp lỗi. Hãy thử lại." }
+    };
+    return map[code] || { en: "Recording stopped. Please try again.", vi: "Đã dừng ghi âm. Hãy thử lại." };
+  };
+
+  /* ---------- microphone (dictation capability, optional) ---------- */
+  Hub.dict = null;
+  Hub.mic = "checking";
+  Hub.initMic = function () {
+    function done(state, d) { Hub.mic = state; Hub.dict = d || null; Hub.emit("mic", state); }
+    try {
+      if (!window.claude || typeof window.claude.use !== "function") return done("none");
+      Promise.resolve(window.claude.use("dictation")).then(function (d) {
+        if (!d) return done("none");
+        d.onPartial(function (e) { Hub.emit("partial", (e && e.text) || ""); });
+        d.onFinal(function (e) { Hub.emit("final", (e && e.text) || ""); });
+        d.onState(function (e) { Hub.emit("dstate", e); });
+        done("ready", d);
+      }).catch(function () { done("none"); });
+    } catch (err) { done("none"); }
+  };
+  // Must be called straight from a click: the platform requires it.
+  Hub.startDictation = function () {
+    if (!Hub.dict) return Promise.reject({ code: "unavailable" });
+    return Hub.dict.start({ language: "en" });
+  };
+  Hub.stopDictation = function () { if (Hub.dict) Hub.dict.stop().catch(function () {}); };
+
+  /* ---------- speech synthesis (listening audio) ---------- */
+  Hub.speak = function (items, rate, onDone) {
+    if (!("speechSynthesis" in window)) return false;
+    speechSynthesis.cancel();
+    var voices = speechSynthesis.getVoices() || [];
+    var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+    var pick = en.find(function (v) { return /en[-_]GB/i.test(v.lang); }) || en[0] || null;
+    items.forEach(function (it, i) {
+      var u = new SpeechSynthesisUtterance(it.t);
+      u.lang = "en-GB";
+      u.rate = rate;
+      u.pitch = it.p || 1;
+      if (pick) u.voice = pick;
+      if (i === items.length - 1) { u.onend = function () { onDone && onDone(); }; }
+      u.onerror = function () { onDone && onDone(); };
+      speechSynthesis.speak(u);
+    });
+    return true;
+  };
+  Hub.stopSpeech = function () { if ("speechSynthesis" in window) speechSynthesis.cancel(); };
+
+  /* ---------- small view helpers ---------- */
+  Hub.Bi = function (p) {
+    return h("div", { className: "space-y-1" },
+      h("p", null, p.en),
+      p.vi ? h("p", { className: "vi" }, p.vi) : null);
+  };
+
+  function judge(it, v) {
+    if (it.type === "gap" || it.type === "transform") {
+      var g = Hub.norm(v);
+      return it.answer.some(function (a) { return Hub.norm(a) === g; });
+    }
+    return v === it.answer;
+  }
+  function shownAnswer(it) {
+    return Array.isArray(it.answer) ? it.answer[0] : it.answer;
+  }
+
+  /* ---------- the exercise engine: immediate feedback on every item ---------- */
+  function ExerciseSet(props) {
+    var items = props.items, skillKey = props.skillKey, total = items.length;
+    var sv = useState({}), vals = sv[0], setVals = sv[1];
+    var sr = useState({}), res = sr[0], setRes = sr[1];
+    var sn = useState([]), news = sn[0], setNews = sn[1];
+
+    var keys = Object.keys(res);
+    var answered = keys.length;
+    var correct = keys.filter(function (k) { return res[k].ok; }).length;
+    var pct = total ? Math.round(correct / total * 100) : 0;
+    var done = total > 0 && answered === total;
+
+    useEffect(function () {
+      if (done) {
+        var earned = Hub.record(skillKey, pct);
+        if (earned.length) setNews(earned);
+      }
+    }, [done, correct]);
+
+    function setVal(id, v) { setVals(function (o) { var n = Object.assign({}, o); n[id] = v; return n; }); }
+    function check(it) {
+      var v = vals[it.id];
+      if (v === undefined || String(v).trim() === "") return;
+      var ok = judge(it, v);
+      setRes(function (o) { var n = Object.assign({}, o); n[it.id] = { ok: ok, given: v }; return n; });
+    }
+    function retry(it) {
+      setRes(function (o) { var n = Object.assign({}, o); delete n[it.id]; return n; });
+      setVals(function (o) { var n = Object.assign({}, o); delete n[it.id]; return n; });
+    }
+    function resetAll() { setRes({}); setVals({}); setNews([]); }
+
+    function renderItem(it, i) {
+      var r = res[it.id];
+      var body;
+      if (it.type === "mcq" || it.type === "tf") {
+        body = h("div", { className: "grid gap-2 mt-3" }, it.options.map(function (o) {
+          var cls = "chip";
+          if (r) { if (o === it.answer) cls += " ok"; else if (r.given === o) cls += " bad"; }
+          return h("button", {
+            key: o, type: "button", className: cls, disabled: !!r,
+            "aria-pressed": vals[it.id] === o,
+            onClick: function () { setVal(it.id, o); }
+          }, o);
+        }));
+      } else {
+        body = h("input", {
+          id: "in-" + it.id, type: "text", className: "field mt-3" + (r ? (r.ok ? " ok" : " bad") : ""),
+          value: vals[it.id] || "", disabled: !!r, placeholder: "Type your answer · Gõ đáp án",
+          "aria-label": it.prompt, autoComplete: "off", spellCheck: false,
+          onChange: function (e) { setVal(it.id, e.target.value); },
+          onKeyDown: function (e) { if (e.key === "Enter") check(it); }
+        });
+      }
+      var empty = vals[it.id] === undefined || String(vals[it.id]).trim() === "";
+      var actions = h("div", { className: "row mt-3" },
+        !r ? h("button", { type: "button", className: "btn btn-sm", disabled: empty, onClick: function () { check(it); } }, "Check answer · Kiểm tra")
+           : h("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: function () { retry(it); } }, "Try again · Thử lại"));
+      var fb = r ? h("div", { className: "fb fade " + (r.ok ? "ok" : "bad"), role: "status" },
+        h("p", { className: "font-bold" }, r.ok ? "Correct! ✓  ·  Chính xác!" : "Not quite.  ·  Chưa đúng."),
+        !r.ok ? h("p", null, h("span", null, "Correct answer / Đáp án đúng: "), h("strong", null, shownAnswer(it))) : null,
+        h("p", { className: "mt-2" }, it.exp.en),
+        h("p", { className: "vi" }, it.exp.vi)) : null;
+      return h("div", { key: it.id, className: "card fade" },
+        h("p", { className: "muted text-sm font-semibold" }, "Question " + (i + 1) + " of " + total),
+        h("p", { className: "font-semibold mt-1" }, it.prompt),
+        body, actions, fb);
+    }
+
+    var topBar = h("div", { className: "card-soft" },
+      h("div", { className: "row" },
+        h("p", { className: "font-bold num" }, "Score: " + correct + " / " + total),
+        h("p", { className: "muted num" }, "· " + answered + " of " + total + " answered")),
+      h("div", { className: "bar mt-3" }, h("span", { style: { width: (answered / total * 100) + "%" } })),
+      h("div", { className: "row mt-3" },
+        h("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: resetAll }, "Reset set · Làm lại từ đầu")));
+
+    var achToast = news.length ? h("div", { className: "toast fade", role: "status" },
+      "New achievement unlocked · Huy hiệu mới: " + news.map(function (id) {
+        var a = Hub.ACH.find(function (x) { return x.id === id; });
+        return a ? a.en + " (" + a.vi + ")" : id;
+      }).join(", ")) : null;
+
+    var summary = done ? h("div", { className: "card-soft fade" },
+      h("p", { className: "font-bold" }, "You scored " + correct + " out of " + total + " (" + pct + "%)."),
+      h("p", { className: "vi" }, "Bạn đạt " + correct + "/" + total + " câu đúng."),
+      h("p", { className: "mt-2" }, pct >= 80 ? "Excellent! Move on to the next skill." : "Good effort. Retry the questions you missed and read each explanation."),
+      h("p", { className: "vi" }, pct >= 80 ? "Xuất sắc! Hãy chuyển sang kỹ năng tiếp theo." : "Cố gắng tốt. Hãy làm lại câu sai và đọc kỹ giải thích.")) : null;
+
+    return h("div", { className: "stack" },
+      topBar, achToast,
+      items.map(renderItem),
+      summary);
+  }
+  Hub.ExerciseSet = ExerciseSet;
+
+  /* ---------- Listening: audio, speed control, transcript, then questions ---------- */
+  function ListeningPanel(props) {
+    var L = props.data;
+    var sr = useState(0.8), rate = sr[0], setRate = sr[1];
+    var sp = useState(false), playing = sp[0], setPlaying = sp[1];
+    var st = useState(false), showT = st[0], setShowT = st[1];
+    var sa = useState(!("speechSynthesis" in window)), noAudio = sa[0], setNoAudio = sa[1];
+
+    useEffect(function () { return function () { Hub.stopSpeech(); }; }, []);
+
+    function toggle() {
+      if (playing) { Hub.stopSpeech(); setPlaying(false); return; }
+      var items = L.lines.map(function (l) { return { t: l[1], p: l[0] === "Linh" ? 1.15 : 0.95 }; });
+      var ok = Hub.speak(items, rate, function () { setPlaying(false); });
+      if (!ok) { setNoAudio(true); return; }
+      setPlaying(true);
+    }
+
+    var speeds = [{ v: 0.6, en: "Slow 0.6×", vi: "Chậm" }, { v: 0.8, en: "Medium 0.8×", vi: "Vừa" }, { v: 1, en: "Normal 1×", vi: "Bình thường" }];
+
+    return h("div", { className: "stack" },
+      h("div", { className: "card" },
+        h(Hub.Bi, L.goal),
+        h("div", { className: "row mt-4" },
+          h("button", { type: "button", className: "btn", onClick: toggle }, playing ? "■ Stop · Dừng" : "▶ Play · Phát"),
+          h("button", { type: "button", className: "btn btn-ghost", onClick: function () { setShowT(!showT); } },
+            showT ? "Hide transcript · Ẩn bài" : "Show transcript · Xem bài")),
+        h("div", { className: "mt-4" },
+          h("p", { className: "text-sm font-semibold muted" }, "Speed · Tốc độ (applies on next Play)"),
+          h("div", { className: "row mt-2", role: "group", "aria-label": "Playback speed" }, speeds.map(function (s) {
+            return h("button", { key: s.v, type: "button", className: "tab", "aria-pressed": rate === s.v,
+              "aria-current": rate === s.v ? "true" : undefined, onClick: function () { setRate(s.v); } }, s.en + " · " + s.vi);
+          })))),
+      noAudio ? h("div", { className: "fb bad", role: "status" },
+        "Audio is not available in this browser. Read the transcript instead. · Trình duyệt này chưa hỗ trợ âm thanh. Hãy đọc bài nghe.") : null,
+      showT ? h("div", { className: "card-soft fade" },
+        L.lines.map(function (l, i) {
+          return h("p", { key: i, className: "mt-2" }, h("strong", null, l[0] + ": "), l[1]);
+        })) : null,
+      h(ExerciseSet, { skillKey: "u1-listening", items: L.items }));
+  }
+  Hub.ListeningPanel = ListeningPanel;
+})();
+/* Microphone with the browser's Web Speech API (SpeechRecognition).
+   This file replaces the dictation section of exercises.js: it sets the same
+   events (mic, partial, final, dstate) that skills.js already listens to. */
+(function () {
+  var Hub = window.Hub;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var rec = null, active = false, errCode = null;
+
+  // Map browser error codes to the reasons Hub.errText() understands.
+  function reason(code) {
+    if (!code) return undefined;
+    if (code === "not-allowed" || code === "service-not-allowed") return "not_granted";
+    if (code === "network") return "upstream_error";
+    if (code === "audio-capture") return "unavailable";
+    if (code === "no-speech" || code === "aborted") return "stopped";
+    return "upstream_error";
+  }
+
+  function build() {
+    var r = new SR();
+    r.lang = "en-US";
+    r.continuous = false;
+    r.interimResults = true;
+    r.maxAlternatives = 1;
+    r.onresult = function (ev) {
+      var interim = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var res = ev.results[i];
+        if (res.isFinal) Hub.emit("final", " " + res[0].transcript.trim());
+        else interim += res[0].transcript;
+      }
+      Hub.emit("partial", interim.trim());
+    };
+    r.onerror = function (ev) { errCode = (ev && ev.error) || "upstream"; };
+    r.onend = function () {
+      active = false;
+      Hub.emit("partial", "");
+      var why = reason(errCode);
+      errCode = null;
+      Hub.emit("dstate", { state: "idle", reason: why });
+    };
+    return r;
+  }
+
+  Hub.mic = SR ? "ready" : "none";
+
+  Hub.initMic = function () {
+    Hub.mic = SR ? "ready" : "none";
+    Hub.emit("mic", Hub.mic);
+  };
+
+  // Must be called straight from a click, so the browser allows the microphone.
+  Hub.startDictation = function () {
+    return new Promise(function (resolve, reject) {
+      if (!SR) return reject({ code: "unavailable" });
+      if (active) { try { rec.abort(); } catch (e) {} active = false; }
+      errCode = null;
+      try {
+        rec = build();
+        active = true;
+        Hub.emit("dstate", { state: "listening" });
+        rec.start();
+        resolve();
+      } catch (e) {
+        active = false;
+        reject({ code: "upstream_error" });
+      }
+    });
+  };
+
+  Hub.stopDictation = function () {
+    if (rec && active) { try { rec.stop(); } catch (e) {} }
+  };
+})();
+/* Speaking (model talks + pronunciation) and Writing (guided paragraph with checklist feedback). */
+(function () {
+  var Hub = window.Hub;
+  var h = React.createElement;
+  var useState = React.useState, useEffect = React.useEffect, useRef = React.useRef;
+  var DKEY = "global-english-hub-v1-draft-u1-writing";
+
+  /* ---------- Speaking ---------- */
+  function SpeakingPanel(props) {
+    var S = props.data;
+    var st = useState("talk"), tab = st[0], setTab = st[1];
+    var sm = useState({}), marks = sm[0], setMarks = sm[1];
+    var sd = useState({}), doneP = sd[0], setDoneP = sd[1];
+    var sh = useState({}), showM = sh[0], setShowM = sh[1];
+    var sk = useState(Hub.mic), mic = sk[0], setMic = sk[1];
+    var sr = useState(null), rec = sr[0], setRec = sr[1];
+    var sl = useState(""), live = sl[0], setLive = sl[1];
+    var sp = useState({}), pres = sp[0], setPres = sp[1];
+    var sf = useState({}), selfR = sf[0], setSelfR = sf[1];
+    var se = useState(""), err = se[0], setErr = se[1];
+    var accRef = useRef(""), recRef = useRef(null);
+
+    var totalMust = S.prompts.reduce(function (a, p) { return a + p.must.length; }, 0);
+    var checkedCount = Object.keys(marks).reduce(function (a, pid) {
+      return a + Object.keys(marks[pid]).filter(function (k) { return marks[pid][k]; }).length;
+    }, 0);
+    var doneCount = Object.keys(doneP).length;
+
+    useEffect(function () {
+      if (doneCount === S.prompts.length) {
+        Hub.record("u1-speaking", Math.round(checkedCount / totalMust * 100), ["chatterbox"]);
+      }
+    }, [doneCount]);
+
+    function finishRec(reason) {
+      var pid = recRef.current;
+      recRef.current = null;
+      setRec(null);
+      if (!pid) return;
+      var said = accRef.current.trim();
+      if (!said) {
+        if (reason === "stopped" || reason === "viewer_stopped" || reason === "hidden" || !reason) {
+          setErr("We did not hear any words. Speak closer to the microphone and try again. · Không nghe thấy từ nào. Hãy nói gần micro hơn.");
+        } else {
+          var m = Hub.errText(reason); setErr(m.en + " " + m.vi);
+        }
+        return;
+      }
+      var item = S.pron.find(function (p) { return p.id === pid; });
+      setPres(function (o) { var n = Object.assign({}, o); n[pid] = Hub.compare(item.text, said); return n; });
+    }
+
+    useEffect(function () {
+      var offs = [];
+      offs.push(Hub.on("mic", function (s) { setMic(s); }));
+      offs.push(Hub.on("partial", function (t) { setLive((accRef.current + " " + t).trim()); }));
+      offs.push(Hub.on("final", function (t) { accRef.current = (accRef.current + t).replace(/^\s+/, ""); setLive(accRef.current); }));
+      offs.push(Hub.on("dstate", function (e) { if (e && e.state === "idle") finishRec(e.reason); }));
+      return function () { offs.forEach(function (f) { f(); }); };
+    }, []);
+
+    function startRec(pid) {
+      setErr(""); accRef.current = ""; setLive("");
+      recRef.current = pid; setRec(pid);
+      var p;
+      try { p = Hub.startDictation(); } catch (e) { p = Promise.reject(e); }
+      p.catch(function (e) {
+        recRef.current = null; setRec(null);
+        if (e && e.code === "stopped") return;
+        var m = Hub.errText(e && e.code); setErr(m.en + " " + m.vi);
+      });
+    }
+
+    function toggleMark(pid, k) {
+      setMarks(function (o) {
+        var n = Object.assign({}, o); n[pid] = Object.assign({}, n[pid]); n[pid][k] = !n[pid][k]; return n;
+      });
+    }
+    function markDone(pid) { setDoneP(function (o) { var n = Object.assign({}, o); n[pid] = true; return n; }); }
+    function toggleModel(pid) { setShowM(function (o) { var n = Object.assign({}, o); n[pid] = !n[pid]; return n; }); }
+    function setSelf(pid, v) { setSelfR(function (o) { var n = Object.assign({}, o); n[pid] = v; return n; }); }
+
+    var tabs = h("div", { className: "tabs" },
+      h("button", { type: "button", className: "tab", "aria-current": tab === "talk" ? "page" : undefined, onClick: function () { setTab("talk"); } }, "Speaking tasks · Bài nói"),
+      h("button", { type: "button", className: "tab", "aria-current": tab === "pron" ? "page" : undefined, onClick: function () { setTab("pron"); } }, "Pronunciation · Phát âm"));
+
+    function talkCard(p, i) {
+      var on = !!showM[p.id];
+      return h("div", { key: p.id, className: "card fade" },
+        h("p", { className: "muted text-sm font-semibold" }, "Task " + (i + 1) + " · Bài " + (i + 1)),
+        h("p", { className: "font-semibold mt-1" }, p.q),
+        h("p", { className: "text-sm muted mt-3" }, "Include · Hãy nói về (tick when you have covered it):"),
+        h("div", { className: "grid gap-2 mt-2" }, p.must.map(function (m, k) {
+          var v = !!(marks[p.id] && marks[p.id][k]);
+          return h("button", { key: k, type: "button", className: "chip", "aria-pressed": v, onClick: function () { toggleMark(p.id, k); } },
+            (v ? "☑  " : "☐  ") + m);
+        })),
+        h("div", { className: "row mt-3" },
+          h("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: function () { toggleModel(p.id); } },
+            on ? "Hide model · Ẩn bài mẫu" : "Show model answer · Xem bài mẫu"),
+          h("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: function () { Hub.speak([{ t: p.model, p: 1 }], 0.9, function () {}); } }, "Listen to model · Nghe mẫu"),
+          h("button", { type: "button", className: "btn btn-sm", disabled: !!doneP[p.id], onClick: function () { markDone(p.id); } },
+            doneP[p.id] ? "Practised ✓ · Đã luyện" : "Mark as practised · Đánh dấu đã luyện")),
+        on ? h("div", { className: "card-soft fade mt-3" }, h("p", null, p.model)) : null);
+    }
+
+    function pronCard(p, i) {
+      var r = pres[p.id];
+      var me = rec === p.id;
+      var tokens = p.text.split(/\s+/);
+      var sentence = h("p", { className: "mt-3", style: { fontFamily: "Nunito, Inter, sans-serif", fontWeight: 800, fontSize: "20px", lineHeight: 1.5 } },
+        tokens.map(function (w, k) {
+          var st2 = {};
+          if (r) st2 = { color: r.hit[k] ? "var(--ok)" : "var(--bad)", textDecoration: r.hit[k] ? "none" : "underline" };
+          return h("span", { key: k, style: st2 }, w + " ");
+        }));
+      var pct = r ? r.pct : null;
+      var band = pct === null ? null : (pct >= 90
+        ? { cls: "ok", en: "Excellent! You said every word clearly.", vi: "Xuất sắc! Bạn nói rõ mọi từ." }
+        : pct >= 60
+          ? { cls: "ok", en: "Good. Practise the words marked in red.", vi: "Tốt. Hãy luyện các từ bị gạch đỏ." }
+          : { cls: "bad", en: "Listen to the model, then try again more slowly.", vi: "Nghe mẫu rồi thử lại chậm hơn." });
+      var control;
+      if (mic === "ready") {
+        control = me
+          ? h("button", { type: "button", className: "btn pulse", onClick: function () { Hub.stopDictation(); } }, "■ Stop · Dừng")
+          : h("button", { type: "button", className: "btn", disabled: rec !== null, onClick: function () { startRec(p.id); } }, "● Record · Ghi âm");
+      } else if (mic === "none") {
+        control = h("div", { className: "row" },
+          h("button", { type: "button", className: "chip", style: { width: "auto" }, "aria-pressed": selfR[p.id] === "clear", onClick: function () { setSelf(p.id, "clear"); } }, "I said it clearly · Tôi nói rõ"),
+          h("button", { type: "button", className: "chip", style: { width: "auto" }, "aria-pressed": selfR[p.id] === "practice", onClick: function () { setSelf(p.id, "practice"); } }, "I need more practice · Cần luyện thêm"));
+      } else {
+        control = h("button", { type: "button", className: "btn", disabled: true }, "Checking microphone… · Đang kiểm tra micro");
+      }
+      return h("div", { key: p.id, className: "card fade" },
+        h("p", { className: "muted text-sm font-semibold" }, "Sentence " + (i + 1) + " · Câu " + (i + 1)),
+        sentence,
+        h("div", { className: "mt-2 text-sm" },
+          h("p", null, "Tip: " + p.tip.en),
+          h("p", { className: "vi" }, "Mẹo: " + p.tip.vi)),
+        h("div", { className: "row mt-3" },
+          h("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: function () { Hub.speak([{ t: p.text, p: 1 }], 0.8, function () {}); } }, "▶ Listen · Nghe"),
+          control),
+        me ? h("p", { className: "vi mt-2", role: "status" }, live || "Listening… speak now · Đang nghe… hãy nói") : null,
+        band ? h("div", { className: "fb fade " + band.cls, role: "status" },
+          h("p", { className: "font-bold" }, pct + "% of words matched"),
+          h("p", null, band.en),
+          h("p", { className: "vi" }, band.vi)) : null,
+        mic === "none" && selfR[p.id] ? h("div", { className: "fb " + (selfR[p.id] === "clear" ? "ok" : "bad") },
+          h("p", null, selfR[p.id] === "clear" ? "Great. Keep this sentence in your daily practice." : "Practise it three times a day, slowly, then at normal speed.")) : null);
+    }
+
+    var pronNote = mic === "ready"
+      ? "Press Record and say the sentence. The recogniser checks the words, not your accent or stress. Use the tips to check those yourself. · Nhấn Ghi âm rồi đọc câu. Công cụ chỉ kiểm tra từ, không kiểm tra giọng."
+      : mic === "none"
+        ? "Voice recording is not available in this view. You can still listen to each sentence and self-check. · Không ghi âm được trong khung xem này. Bạn vẫn có thể nghe mẫu và tự đánh giá."
+        : "Checking whether voice recording is available here… · Đang kiểm tra micro…";
+
+    return h("div", { className: "stack" },
+      tabs,
+      tab === "talk"
+        ? h("div", { className: "stack" },
+            h("div", { className: "card-soft" },
+              h(Hub.Bi, S.goal),
+              h("p", { className: "text-sm mt-3 num" }, "Checklist: " + checkedCount + " of " + totalMust + " ideas ticked · Đã đánh dấu " + checkedCount + "/" + totalMust + " ý. Tasks practised: " + doneCount + " of " + S.prompts.length + ".")),
+            S.prompts.map(talkCard))
+        : h("div", { className: "stack" },
+            h("div", { className: "card-soft" }, h("p", { className: "text-sm" }, pronNote)),
+            err ? h("div", { className: "fb bad", role: "alert" }, err) : null,
+            S.pron.map(pronCard)));
+  }
+  Hub.SpeakingPanel = SpeakingPanel;
+
+  /* ---------- Writing ---------- */
+  var FAM = ["mom", "mother", "dad", "father", "parents", "sister", "brother", "grandmother", "grandfather", "grandma", "grandpa", "aunt", "uncle", "cousin", "son", "daughter"];
+  var ADJ = ["kind", "caring", "supportive", "generous", "responsible", "patient", "funny", "humorous", "loyal", "strict", "helpful", "hard-working", "close", "friendly"];
+  function countWords(t) { return t.trim() ? t.trim().split(/\s+/).length : 0; }
+  function hasWord(lower, w) { return new RegExp("\\b" + w + "\\b").test(lower); }
+
+  var WRULES = [
+    { id: "w1", en: "Length: 70 to 130 words", vi: "Độ dài: 70 đến 130 từ",
+      test: function (lower, n) { return n >= 70 && n <= 130; },
+      tip: function (lower, n) { return n < 70
+        ? { en: "Too short. Add a sentence about a routine or a family value.", vi: "Quá ngắn. Thêm một câu về thói quen hoặc giá trị gia đình." }
+        : { en: "Too long. Shorten some sentences.", vi: "Quá dài. Hãy rút gọn một số câu." }; } },
+    { id: "w2", en: "Names at least two family members", vi: "Nhắc đến ít nhất hai người thân",
+      test: function (lower) { return FAM.filter(function (m) { return hasWord(lower, m); }).length >= 2; },
+      tip: function () { return { en: "Name two people, for example my mom, my sister or my grandmother.", vi: "Nhắc đến hai người, ví dụ my mom, my sister hoặc my grandmother." }; } },
+    { id: "w3", en: "Uses at least two linking words", vi: "Dùng ít nhất hai từ nối",
+      test: function (lower) { return (lower.match(/\b(and|but|because|so|also|however|then|when|while)\b/g) || []).length >= 2; },
+      tip: function () { return { en: "Connect ideas with and, but, because, so or also.", vi: "Nối các ý bằng and, but, because, so hoặc also." }; } },
+    { id: "w4", en: "Describes a routine with a frequency word", vi: "Mô tả thói quen với từ chỉ tần suất",
+      test: function (lower) { return /\b(always|usually|often|sometimes|every|never|on weekends|on saturdays|on sundays)\b/.test(lower); },
+      tip: function () { return { en: "Use always, usually, often, every or on weekends.", vi: "Dùng always, usually, often, every hoặc on weekends." }; } },
+    { id: "w5", en: "Uses a family-value adjective", vi: "Dùng một tính từ về phẩm chất",
+      test: function (lower) { return ADJ.some(function (a) { return hasWord(lower, a); }); },
+      tip: function () { return { en: "Describe someone with caring, funny, patient or generous.", vi: "Mô tả ai đó bằng caring, funny, patient hoặc generous." }; } }
+  ];
+
+  function runChecks(text) {
+    var lower = text.toLowerCase();
+    var n = countWords(text);
+    return WRULES.map(function (r) {
+      var ok = r.test(lower, n);
+      return { id: r.id, en: r.en, vi: r.vi, ok: ok, tip: ok ? null : r.tip(lower, n) };
+    });
+  }
+
+  function WritingPanel(props) {
+    var W = props.data;
+    var sd = useState(function () { try { return localStorage.getItem(DKEY) || ""; } catch (e) { return ""; } }), text = sd[0], setText = sd[1];
+    var sr = useState(null), results = sr[0], setResults = sr[1];
+    var sm = useState(false), showModel = sm[0], setShowModel = sm[1];
+    var sn = useState([]), news = sn[0], setNews = sn[1];
+    var n = countWords(text);
+
+    function onChange(v) {
+      setText(v); setResults(null);
+      try { localStorage.setItem(DKEY, v); } catch (e) {}
+    }
+    function submit() {
+      var r = runChecks(text);
+      setResults(r);
+      var passed = r.filter(function (x) { return x.ok; }).length;
+      setNews(Hub.record("u1-writing", Math.round(passed / WRULES.length * 100), []));
+    }
+    var passedNow = results ? results.filter(function (x) { return x.ok; }).length : 0;
+
+    return h("div", { className: "stack" },
+      h("div", { className: "card-soft" },
+        h(Hub.Bi, W.task),
+        h("div", { className: "stack mt-4" }, W.frame.map(function (f, i) {
+          return h("div", { key: i, className: "card" },
+            h("p", { className: "text-sm muted font-semibold" }, "Step " + (i + 1)),
+            h("p", { className: "mt-1" }, f.en),
+            h("p", { className: "vi" }, f.vi));
+        }))),
+      h("div", { className: "card" },
+        h("label", { htmlFor: "writing-u1", className: "font-semibold" }, "Your paragraph · Đoạn văn của bạn"),
+        h("textarea", { id: "writing-u1", className: "field mt-2", rows: 9, value: text, placeholder: "I live with my parents and my little sister...",
+          onChange: function (e) { onChange(e.target.value); } }),
+        h("div", { className: "row mt-3" },
+          h("p", { className: "muted num text-sm" }, n + " words · " + n + " từ"),
+          h("button", { type: "button", className: "btn btn-sm", disabled: n < 5, onClick: submit }, "Check my paragraph · Kiểm tra bài viết"),
+          h("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: function () { setShowModel(!showModel); } },
+            showModel ? "Hide model · Ẩn bài mẫu" : "Show model paragraph · Xem bài mẫu"))),
+      news.length ? h("div", { className: "toast fade", role: "status" },
+        "New achievement unlocked · Huy hiệu mới: " + news.map(function (id) {
+          var a = Hub.ACH.find(function (x) { return x.id === id; }); return a ? a.en : id;
+        }).join(", ")) : null,
+      results ? h("div", { className: "card fade" },
+        h("p", { className: "font-bold" }, "Checklist: " + passedNow + " of " + WRULES.length + " passed · " + passedNow + "/" + WRULES.length + " tiêu chí đạt"),
+        h("p", { className: "text-sm muted mt-1" }, "This is automatic feedback on structure and vocabulary. It does not check every grammar point, so also read your paragraph aloud. · Đây là nhận xét tự động về cấu trúc và từ vựng, không kiểm tra hết ngữ pháp."),
+        h("div", { className: "grid gap-3 mt-4" }, results.map(function (r) {
+          return h("div", { key: r.id, className: "fb " + (r.ok ? "ok" : "bad"), role: "status" },
+            h("p", { className: "font-semibold" }, (r.ok ? "✓  " : "✗  ") + r.en),
+            h("p", { className: "vi" }, r.vi),
+            !r.ok ? h("div", { className: "mt-2" }, h("p", null, r.tip.en), h("p", { className: "vi" }, r.tip.vi)) : null);
+        }))) : null,
+      showModel ? h("div", { className: "card-soft fade" }, h("p", null, W.model)) : null);
+  }
+  Hub.WritingPanel = WritingPanel;
+})();
+/* App shell: routing (plain hash names), pages, dashboard, and start-up. */
+(function () {
+  var Hub = window.Hub;
+  var UNITS = window.HUB_UNITS;
+  var h = React.createElement;
+  var useState = React.useState, useEffect = React.useEffect;
+
+  var META = {
+    listening: { en: "Listening", vi: "Nghe", desc: { en: "Audio with speed control, then comprehension questions.", vi: "Âm thanh có chọn tốc độ, rồi câu hỏi hiểu bài." } },
+    speaking: { en: "Speaking", vi: "Nói", desc: { en: "Model talks and pronunciation practice with the microphone.", vi: "Bài nói mẫu và luyện phát âm bằng micro." } },
+    reading: { en: "Reading", vi: "Đọc", desc: { en: "A short text, true/false, questions and key words.", vi: "Một đoạn văn ngắn, đúng/sai, câu hỏi và từ khóa." } },
+    writing: { en: "Writing", vi: "Viết", desc: { en: "A guided paragraph with a checklist and a model.", vi: "Đoạn văn có khung gợi ý, bảng kiểm tra và bài mẫu." } },
+    grammar: { en: "Grammar", vi: "Ngữ pháp", desc: { en: "Clear rules and practice with instant answers.", vi: "Quy tắc rõ ràng và luyện tập có đáp án ngay." } }
+  };
+
+  var PATHS = {
+    listening: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/>',
+    speaking: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    reading: '<path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2z"/>',
+    writing: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    grammar: '<path d="M4 6h16M4 12h10M4 18h7"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/>',
+    units: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+  };
+  function Icon(name, size) {
+    return h("svg", { width: size || 24, height: size || 24, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+      strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true",
+      dangerouslySetInnerHTML: { __html: PATHS[name] || "" } });
+  }
+
+  // Simple flat illustration: three students with books. Decorative only.
+  var HERO_SVG = '<svg viewBox="0 0 420 300" role="img" aria-label="Three students reading and studying together" style="width:100%;height:auto">' +
+    '<rect width="420" height="300" rx="24" fill="#eef5ff"/>' +
+    '<rect x="40" y="30" width="230" height="110" rx="14" fill="#ffffff" stroke="#c9dcfb" stroke-width="3"/>' +
+    '<text x="155" y="78" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="22" fill="#1f5fd1">Hello! Xin chào</text>' +
+    '<text x="155" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="#5a6b8c">How was your day?</text>' +
+    '<rect x="78" y="216" width="64" height="72" rx="24" fill="#1f5fd1"/>' +
+    '<circle cx="110" cy="190" r="26" fill="#f3c9a5"/>' +
+    '<path d="M84 186 q26 -40 52 0 q-10 -12 -26 -12 q-16 0 -26 12z" fill="#1d1d33"/>' +
+    '<circle cx="100" cy="192" r="2.5" fill="#1d1d33"/><circle cx="120" cy="192" r="2.5" fill="#1d1d33"/>' +
+    '<rect x="186" y="210" width="66" height="78" rx="24" fill="#ffffff" stroke="#1f5fd1" stroke-width="3"/>' +
+    '<circle cx="219" cy="180" r="28" fill="#e7b48c"/>' +
+    '<path d="M191 174 q28 -44 56 0 q-12 -14 -28 -14 q-16 0 -28 14z" fill="#22223b"/>' +
+    '<rect x="196" y="236" width="46" height="34" rx="5" fill="#4f8ef0"/>' +
+    '<rect x="318" y="222" width="56" height="66" rx="22" fill="#9cc1f7"/>' +
+    '<circle cx="346" cy="196" r="24" fill="#f3c9a5"/>' +
+    '<path d="M322 190 q24 -36 48 0 q-10 -10 -24 -10 q-14 0 -24 10z" fill="#1d1d33"/>' +
+    '<rect x="326" y="236" width="40" height="8" rx="3" fill="#ffffff"/>' +
+    '</svg>';
+
+  /* ---------- shell ---------- */
+  function Header(props) {
+    var cur = props.route.split("-")[0];
+    var links = [["home", "Home · Trang chủ"], ["units", "Units · Bài học"], ["dashboard", "My progress · Tiến độ"]];
+    return h("header", { className: "hdr" },
+      h("a", { className: "brand", href: "#home" }, h("span", { className: "logo" }, "GEH"), h("span", null, "GLOBAL ENGLISH HUB")),
+      h("nav", { className: "nav", "aria-label": "Main" }, links.map(function (l) {
+        var active = cur === l[0] || (l[0] === "units" && /^unit/.test(props.route));
+        return h("a", { key: l[0], href: "#" + l[0], "aria-current": active ? "page" : undefined }, l[1]);
+      })));
+  }
+
+  /* ---------- pages ---------- */
+  function Home() {
+    var pct = Hub.unitPct(1);
+    return h("div", { className: "stack fade" },
+      h("section", { className: "hero" },
+        h("div", { className: "stack" },
+          h("span", { className: "tag" }, "Grade 10 · Global Success · A2+ to B1"),
+          h("h1", { style: { fontSize: "clamp(28px,5vw,42px)", fontWeight: 900, fontFamily: "Nunito, sans-serif" } }, "Practise English on your own, every day"),
+          h("p", { className: "muted" }, "Listening, Speaking, Reading, Writing and Grammar, with instant feedback in English and Vietnamese. · Luyện nghe, nói, đọc, viết và ngữ pháp, có nhận xét ngay bằng tiếng Anh và tiếng Việt."),
+          h("div", { className: "row" },
+            h("a", { className: "btn", href: "#unit1" }, "Start Unit 1 · Bắt đầu Bài 1"),
+            h("a", { className: "btn btn-ghost", href: "#dashboard" }, "See my progress · Xem tiến độ"))),
+        h("div", { style: { maxWidth: 420, width: "100%", justifySelf: "center" }, dangerouslySetInnerHTML: { __html: HERO_SVG } })),
+      h("div", { className: "grid-3" }, Hub.SKILLS.map(function (sk) {
+        return h("a", { key: sk, href: "#unit1-" + sk, className: "card", style: { textDecoration: "none", color: "inherit", display: "block" } },
+          h("div", { className: "badge" }, Icon(sk)),
+          h("h2", { className: "mt-3", style: { fontSize: 18 } }, META[sk].en + " · " + META[sk].vi),
+          h("p", { className: "muted text-sm mt-1" }, META[sk].desc.en),
+          h("p", { className: "vi text-sm" }, META[sk].desc.vi));
+      })),
+      h("div", { className: "card-soft" },
+        h("p", { className: "font-bold num" }, "Unit 1 · Family Life progress · Tiến độ Bài 1: " + pct + "%"),
+        h("div", { className: "bar mt-3" }, h("span", { style: { width: pct + "%" } }))));
+  }
+
+  function UnitsView() {
+    return h("div", { className: "stack fade" },
+      h("div", null, h("h1", { style: { fontSize: 28 } }, "Units · Các bài học"),
+        h("p", { className: "muted mt-1" }, "Ten units follow the Grade 10 Global Success programme. Unit 1 is ready now. · Mười bài theo chương trình Global Success lớp 10. Bài 1 đã sẵn sàng.")),
+      h("div", { className: "grid-3" }, UNITS.map(function (u) {
+        var inner = [
+          h("div", { key: "t", className: "row" }, h("span", { className: "tag" }, "Unit " + u.id), u.available ? null : h("span", { className: "tag tag-lock" }, "Coming soon · Sắp ra mắt")),
+          h("h2", { key: "h", className: "mt-3", style: { fontSize: 19 } }, u.available ? u.title : "Unit " + u.id),
+          h("p", { key: "v", className: "vi text-sm" }, u.vi)
+        ];
+        if (u.available) {
+          var pct = Hub.unitPct(u.id);
+          inner.push(h("p", { key: "b", className: "muted text-sm mt-2" }, u.blurb.en));
+          inner.push(h("div", { key: "p", className: "bar mt-3" }, h("span", { style: { width: pct + "%" } })));
+          inner.push(h("p", { key: "n", className: "text-sm num mt-1" }, pct + "% complete · hoàn thành"));
+          return h("a", { key: u.id, href: "#unit" + u.id, className: "card", style: { textDecoration: "none", color: "inherit", display: "block" } }, inner);
+        }
+        return h("div", { key: u.id, className: "card", style: { opacity: 0.6 }, "aria-disabled": "true" }, inner);
+      })));
+  }
+
+  function UnitOverview(props) {
+    var u = props.unit;
+    var p = Hub.load();
+    var pct = Hub.unitPct(u.id);
+    var next = Hub.SKILLS.find(function (sk) { var s = p.skills["u" + u.id + "-" + sk]; return !(s && s.done); });
+    return h("div", { className: "stack fade" },
+      h("section", { className: "hero" },
+        h("div", { className: "stack" },
+          h("span", { className: "tag" }, "Unit " + u.id),
+          h("h1", { style: { fontSize: "clamp(28px,5vw,40px)", fontFamily: "Nunito, sans-serif", fontWeight: 900 } }, u.title),
+          h("p", { className: "vi" }, u.vi),
+          h("p", { className: "muted" }, u.blurb.en),
+          h("p", { className: "vi" }, u.blurb.vi)),
+        h("div", { className: "card" },
+          h("p", { className: "font-bold num" }, "Unit progress · Tiến độ bài: " + pct + "%"),
+          h("div", { className: "bar mt-3" }, h("span", { style: { width: pct + "%" } })),
+          next ? h("a", { className: "btn mt-4", href: "#unit" + u.id + "-" + next }, "Continue with " + META[next].en + " · Tiếp tục " + META[next].vi) : h("p", { className: "tag tag-ok mt-4" }, "All skills done · Đã hoàn thành"))),
+      h("div", { className: "grid-2" }, Hub.SKILLS.map(function (sk) {
+        var s = p.skills["u" + u.id + "-" + sk];
+        return h("a", { key: sk, href: "#unit" + u.id + "-" + sk, className: "card", style: { textDecoration: "none", color: "inherit", display: "block" } },
+          h("div", { className: "row" },
+            h("div", { className: "badge" + (s && s.done ? " on" : "") }, Icon(sk)),
+            h("div", { style: { flex: 1, minWidth: 0 } },
+              h("h2", { style: { fontSize: 18 } }, META[sk].en + " · " + META[sk].vi),
+              h("p", { className: "muted text-sm" }, u.skills[sk].title))),
+          h("div", { className: "row mt-3" }, s && s.done
+            ? h("span", { className: "tag tag-ok" }, "Best " + s.best + "% · Tốt nhất")
+            : h("span", { className: "tag" }, "Not started · Chưa làm")));
+      })));
+  }
+
+  function ReadingPanel(props) {
+    var R = props.data;
+    return h("div", { className: "stack" },
+      h("div", { className: "card" }, h(Hub.Bi, R.goal)),
+      h("article", { className: "card-soft" }, R.passage.map(function (p, i) {
+        return h("p", { key: i, className: "mt-3", style: { fontSize: 16, lineHeight: 1.75 } }, p);
+      })),
+      h(Hub.ExerciseSet, { skillKey: "u1-reading", items: R.items }));
+  }
+
+  function GrammarPanel(props) {
+    var G = props.data;
+    return h("div", { className: "stack" },
+      h("div", { className: "card-soft" },
+        h("h2", { style: { fontSize: 18 } }, "Key points · Điểm cần nhớ"),
+        h("div", { className: "stack mt-3" }, G.notes.map(function (n, i) { return h("div", { key: i }, h(Hub.Bi, n)); }))),
+      h(Hub.ExerciseSet, { skillKey: "u1-grammar", items: G.items }));
+  }
+
+  function SkillView(props) {
+    var u = props.unit, sk = props.sk;
+    var data = u.skills[sk];
+    var p = Hub.load();
+    var s = p.skills["u" + u.id + "-" + sk];
+    var panel;
+    if (sk === "listening") panel = h(Hub.ListeningPanel, { data: data });
+    else if (sk === "speaking") panel = h(Hub.SpeakingPanel, { data: data });
+    else if (sk === "reading") panel = h(ReadingPanel, { data: data });
+    else if (sk === "writing") panel = h(Hub.WritingPanel, { data: data });
+    else panel = h(GrammarPanel, { data: data });
+    return h("div", { className: "stack fade" },
+      h("a", { className: "tag", href: "#unit" + u.id, style: { width: "fit-content" } }, "← Unit " + u.id + " · " + u.title),
+      h("div", { className: "row" },
+        h("div", { className: "badge on" }, Icon(sk)),
+        h("div", { style: { minWidth: 0 } },
+          h("h1", { style: { fontSize: 26 } }, META[sk].en + " · " + META[sk].vi),
+          h("p", { className: "muted" }, data.title))),
+      h("nav", { className: "tabs", "aria-label": "Skills in this unit" }, Hub.SKILLS.map(function (k) {
+        return h("a", { key: k, className: "tab", href: "#unit" + u.id + "-" + k, "aria-current": k === sk ? "page" : undefined },
+          Icon(k, 18), META[k].en);
+      })),
+      h("p", { className: "text-sm muted num" }, s && s.done ? "Best score so far: " + s.best + "% · Điểm tốt nhất: " + s.best + "%" : "Not started yet · Chưa làm"),
+      panel);
+  }
+
+  function Dashboard() {
+    var ask = useState(false), asking = ask[0], setAsking = ask[1];
+    var p = Hub.load();
+    var doneSkills = Hub.SKILLS.filter(function (sk) { var s = p.skills["u1-" + sk]; return s && s.done; });
+    var avg = doneSkills.length ? Math.round(doneSkills.reduce(function (a, sk) { return a + p.skills["u1-" + sk].best; }, 0) / doneSkills.length) : 0;
+    var earned = Hub.ACH.filter(function (a) { return p.ach[a.id]; }).length;
+    function stat(label, vi, value) {
+      return h("div", { className: "card" },
+        h("p", { className: "muted text-sm font-semibold" }, label),
+        h("p", { className: "vi text-sm" }, vi),
+        h("p", { className: "num mt-2", style: { fontSize: 30, fontWeight: 900, fontFamily: "Nunito, sans-serif", color: "var(--blue-d)" } }, value));
+    }
+    return h("div", { className: "stack fade" },
+      h("div", null, h("h1", { style: { fontSize: 28 } }, "My progress · Tiến độ của tôi"),
+        h("p", { className: "muted mt-1" }, "Your scores are saved in this browser. · Điểm của bạn được lưu trong trình duyệt này.")),
+      h("div", { className: "grid-3" },
+        stat("Skills done · Kỹ năng đã xong", "Unit 1, out of 5", doneSkills.length + " / 5"),
+        stat("Average best score · Điểm trung bình", "Unit 1 skills done", avg + "%"),
+        stat("Achievements · Huy hiệu", "Unlocked, out of 7", earned + " / " + Hub.ACH.length)),
+      h("section", { className: "card" },
+        h("h2", { style: { fontSize: 18 } }, "Unit 1 skills · Kỹ năng Bài 1"),
+        h("div", { className: "stack mt-4" }, Hub.SKILLS.map(function (sk) {
+          var s = p.skills["u1-" + sk];
+          return h("div", { key: sk, className: "row", style: { justifyContent: "space-between" } },
+            h("div", null, h("p", { className: "font-semibold" }, META[sk].en + " · " + META[sk].vi),
+              h("p", { className: "muted text-sm num" }, s ? "Best " + s.best + "% · attempts " + s.attempts + " · lần làm " + s.attempts : "Not started · Chưa làm")),
+            h("a", { className: "btn btn-ghost btn-sm", href: "#unit1-" + sk }, s && s.done ? "Practise again · Luyện lại" : "Start · Bắt đầu"));
+        }))),
+      h("section", { className: "card" },
+        h("h2", { style: { fontSize: 18 } }, "Units · Các bài học"),
+        h("div", { className: "stack mt-4" }, UNITS.map(function (u) {
+          var pct = u.available ? Hub.unitPct(u.id) : 0;
+          return h("div", { key: u.id },
+            h("div", { className: "row", style: { justifyContent: "space-between" } },
+              h("p", { className: "font-semibold" }, "Unit " + u.id + (u.available ? " · " + u.title : "")),
+              u.available ? h("span", { className: "num text-sm muted" }, pct + "%") : h("span", { className: "tag tag-lock" }, "Coming soon · Sắp ra mắt")),
+            u.available ? h("div", { className: "bar mt-2" }, h("span", { style: { width: pct + "%" } })) : null);
+        }))),
+      h("section", { className: "card" },
+        h("h2", { style: { fontSize: 18 } }, "Achievements · Huy hiệu"),
+        h("div", { className: "grid-2 mt-4" }, Hub.ACH.map(function (a) {
+          var on = !!p.ach[a.id];
+          return h("div", { key: a.id, className: "row", style: { opacity: on ? 1 : 0.6, flexWrap: "nowrap" } },
+            h("div", { className: "badge" + (on ? " on" : "") }, Icon(on ? "star" : "lock", 22)),
+            h("div", { style: { minWidth: 0 } },
+              h("p", { className: "font-semibold" }, a.en + " · " + a.vi),
+              h("p", { className: "text-sm muted" }, a.desc.en),
+              h("p", { className: "text-sm vi" }, a.desc.vi)));
+        }))),
+      h("section", { className: "card-soft" },
+        h("p", { className: "font-semibold" }, "Reset progress · Xóa tiến độ"),
+        h("p", { className: "text-sm muted mt-1" }, "This clears every score and achievement in this browser. · Thao tác này xóa mọi điểm và huy hiệu trong trình duyệt này."),
+        h("div", { className: "row mt-3" }, !asking
+          ? h("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: function () { setAsking(true); } }, "Reset all progress · Xóa toàn bộ")
+          : [
+              h("button", { key: "y", type: "button", className: "btn btn-sm", onClick: function () { Hub.reset(); setAsking(false); } }, "Yes, reset · Có, xóa"),
+              h("button", { key: "n", type: "button", className: "btn btn-ghost btn-sm", onClick: function () { setAsking(false); } }, "Cancel · Hủy")
+            ])));
+  }
+
+  function NotFound() {
+    return h("div", { className: "card stack" },
+      h("h1", { style: { fontSize: 24 } }, "Page not found · Không tìm thấy trang"),
+      h("p", { className: "muted" }, "This lesson is not open yet, or the link is wrong. · Bài học này chưa mở hoặc liên kết không đúng."),
+      h("div", null, h("a", { className: "btn", href: "#home" }, "Back to home · Về trang chủ")));
+  }
+
+  /* ---------- router ---------- */
+  function renderRoute(route) {
+    if (route === "home") return h(Home);
+    if (route === "units") return h(UnitsView);
+    if (route === "dashboard") return h(Dashboard);
+    var m = route.match(/^unit(\d+)(?:-(listening|speaking|reading|writing|grammar))?$/);
+    if (m) {
+      var u = UNITS.find(function (x) { return x.id === Number(m[1]); });
+      if (!u || !u.available) return h(NotFound);
+      if (!m[2]) return h(UnitOverview, { unit: u });
+      return h(SkillView, { unit: u, sk: m[2] });
+    }
+    return h(NotFound);
+  }
+
+  function parseRoute() {
+    return (window.location.hash || "").replace(/^#/, "") || "home";
+  }
+
+  function App() {
+    var rs = useState(parseRoute()), route = rs[0], setRoute = rs[1];
+    useEffect(function () {
+      function onHash() { setRoute(parseRoute()); window.scrollTo(0, 0); }
+      window.addEventListener("hashchange", onHash);
+      return function () { window.removeEventListener("hashchange", onHash); };
+    }, []);
+    var ts = useState(0), setTick = ts[1];
+    useEffect(function () { return Hub.on("progress", function () { setTick(function (t) { return t + 1; }); }); }, []);
+    return h("div", { id: "app" },
+      h(Header, { route: route }),
+      h("main", { key: route, className: "mt-6 fade", id: "main" }, renderRoute(route)));
+  }
+
+  // If anything fails while drawing, show the error on screen instead of a stuck loading message.
+  class Boundary extends React.Component {
+    constructor(props) { super(props); this.state = { err: null }; }
+    static getDerivedStateFromError(err) { return { err: err }; }
+    componentDidMount() { var r = document.getElementById("root"); if (r) r.setAttribute("data-ok", "1"); }
+    render() {
+      if (this.state.err) {
+        var msg = this.state.err && this.state.err.message ? this.state.err.message : String(this.state.err);
+        return h("div", { className: "card", style: { margin: "24px 0" } },
+          h("h1", { style: { fontSize: 22 } }, "Có lỗi khi hiển thị trang · Something went wrong"),
+          h("p", { className: "muted mt-2" }, msg),
+          h("p", { className: "muted text-sm mt-2" }, "Hãy tải lại trang. Nếu lỗi vẫn còn, hãy mở Console (F12) và gửi cho giáo viên."));
+      }
+      return this.props.children;
+    }
+  }
+
+  Hub.initMic();
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Boundary, null, h(App)));
+})();
+</script>
+</body>
+</html>
